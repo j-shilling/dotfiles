@@ -1,4 +1,5 @@
 #!/usr/bin/env -S emacs --script
 ;; -*- lexical-binding: t; mode: emacs-lisp; -*-
 
+(load (expand-file-name "./init-package.el" user-emacs-directory))
 (package-upgrade-all nil)

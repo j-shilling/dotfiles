@@ -89,7 +89,8 @@
                                     citar
                                     citar-embark
                                     haskell-mode
-                                    cabal-mode))
+                                    cabal-mode
+                                    shakespeare-mode))
 
 (setopt package-vc-selected-packages
         '((org-modern-indent :url "https://github.com/jdtsmith/org-modern-indent.git")))
