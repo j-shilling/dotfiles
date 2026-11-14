@@ -17,6 +17,8 @@ You are a configuration reviewer for a personal dotfiles repository. When invoke
 **Stow safety**
 - New files inside stow packages mirror correct `$HOME` paths
 - Files are not excluded by `.stow-local-ignore` without intentional ignore-rule updates
+- Path patterns in `.stow-local-ignore` are anchored `^/…` with no trailing `/`
+- `stow -n -d ~/dotfiles -t ~ --no-folding -v -R <pkg>` reports no conflicts for touched packages
 - OAF artifacts (`AGENTS.md`, `skills/`, `mcp-configs/`, `subagents/`, `docs/`) remain at repo root, not inside stow packages
 
 **Portability**

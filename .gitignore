@@ -1,7 +1,8 @@
 .guix-time-marker
 .nrepl-port
 .aider*
-/.claude/
+/.claude/*
+!/.claude/skills/
 /.copilot/
 settings.local.json
 .fallow/
