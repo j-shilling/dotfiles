@@ -101,6 +101,10 @@ Stow computes the path relative to the package root, prefixed with `/` (e.g. `/f
 2. Patterns **without `/`**: must exactly match the basename
 3. Otherwise the file is stowed
 
+Path patterns are wrapped as `(^|/)PATTERN(/|$)`, so anchor them with `^/` (e.g. `^/\.claude/cache`). `^\.claude/...` never matches because the text always starts with `/`, and a trailing `/` (e.g. `cache/`) never matches either.
+
+A package-local list **replaces** the built-in defaults, so `.gitignore`, `README.*`, etc. are no longer ignored unless listed.
+
 `.stow-local-ignore` itself is always ignored.
 
 ### Example patterns
