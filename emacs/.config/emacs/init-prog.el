@@ -317,4 +317,15 @@
   :if (package-installed-p 'dockerfile-ts-mode)
   :mode ("\\(?:Dockerfile\\(?:\\..*\\)?\\|\\.[Dd]ockerfile\\)\\'"))
 
+(use-package quint-mode
+  :if (package-installed-p 'quint-mode)
+  :mode ("\\.qnt$")
+  :config
+  (add-to-list 'eglot-server-programs
+               '((quint-mode)
+                 .
+                 ("npx" "@informalsystems/quint-language-server" "--stdio")))
+  :hook
+  ((quint-mode-hook . eglot-ensure)))
+
 ;;; init-prog.el ends here

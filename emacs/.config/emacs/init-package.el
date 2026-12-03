@@ -76,8 +76,7 @@
                                     all-the-icons-completion
                                     ace-window
                                     avy
-                                    gptel
-                                    gptel-agent
+                                    agent-shell
                                     mcp
                                     mermaid-mode
                                     mermaid-ts-mode
@@ -93,7 +92,9 @@
                                     shakespeare-mode))
 
 (setopt package-vc-selected-packages
-        '((org-modern-indent :url "https://github.com/jdtsmith/org-modern-indent.git")))
+        '((org-modern-indent :url "https://github.com/jdtsmith/org-modern-indent.git")
+          (quint-mode :url "https://github.com/quint-co/quint.git"
+                      :lisp-dir "./editor-plugins/emacs")))
 
 (package-initialize)
 
