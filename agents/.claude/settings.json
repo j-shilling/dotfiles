@@ -52,7 +52,8 @@
     "commit-commands@claude-plugins-official": true,
     "code-review@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
-    "context7@claude-plugins-official": true
+    "context7@claude-plugins-official": true,
+    "mattpocock-skills@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "fallow-skills": {
@@ -66,15 +67,26 @@
         "source": "github",
         "repo": "grafana/skills"
       }
+    },
+    "quint-studio-local": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/jake/Library/Application Support/co.quint.studio/claude-marketplace"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 400000
     }
   },
   "theme": "dark",
+  "agentPushNotifEnabled": true,
   "editor": {
     "fontSize": 14,
     "fontFamily": "monospace"
   },
   "ui": {
     "confirmBeforeQuit": false
-  },
-  "agentPushNotifEnabled": true
+  }
 }
