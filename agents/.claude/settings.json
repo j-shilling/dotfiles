@@ -73,6 +73,12 @@
         "source": "directory",
         "path": "/Users/jake/Library/Application Support/co.quint.studio/claude-marketplace"
       }
+    },
+    "quint-llm-kit": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/quint-co/quint-llm-kit.git"
+      }
     }
   },
   "modelSettings": {
