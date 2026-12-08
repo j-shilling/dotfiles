@@ -96,7 +96,7 @@
           (quint-mode :url "https://github.com/quint-co/quint.git"
                       :lisp-dir "./editor-plugins/emacs")))
 
-(package-initialize)
+(package-initialize (bound-and-true-p *package-no-activate*))
 
 (setopt use-package-enable-imenu-support t
         use-package-hook-name-suffix nil)

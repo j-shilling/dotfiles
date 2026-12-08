@@ -1,5 +1,36 @@
 #!/usr/bin/env -S emacs --script
 ;; -*- lexical-binding: t; mode: emacs-lisp; -*-
 
-(load (expand-file-name "./init-package.el" user-emacs-directory))
-(package-upgrade-all nil)
+(let ((*package-no-activate* t))
+  (load (expand-file-name "./init-package.el" user-emacs-directory)))
+
+(dolist (pkg package-selected-packages nil)
+  (let ((inhibit-message t))
+    (princ (concat (symbol-name pkg) "... "))
+    (condition-case err
+        (if (package-installed-p pkg)
+            (progn
+              (package-upgrade pkg)
+              (princ "upgraded"))
+          (progn
+            (package-install pkg t)
+            (princ "installed")))
+      (user-error (princ "checked"))
+      (error (princ "failed")))
+    (princ "\n")))
+
+(dolist (pkg package-vc-selected-packages)
+  (let ((name (car pkg)))
+    (when (stringp name)
+      (setq name (intern name)))
+    (princ (concat (symbol-name name) "... "))
+    (condition-case err
+        (if (package-installed-p name)
+            (progn
+              (package-vc-upgrade (package-get-descriptor name))
+              (princ "upgraded"))
+          (progn
+            (package-vc-install pkg)
+            (princ "installed"))))
+    (error (princ "failed")))
+  (princ "\n"))
