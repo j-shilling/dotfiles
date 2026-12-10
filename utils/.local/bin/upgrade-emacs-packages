@@ -31,6 +31,6 @@
               (princ "upgraded"))
           (progn
             (package-vc-install pkg)
-            (princ "installed"))))
-    (error (princ "failed")))
+            (princ "installed")))
+      (error (princ "failed"))))
   (princ "\n"))
