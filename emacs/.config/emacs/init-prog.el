@@ -326,6 +326,10 @@
                  .
                  ("npx" "@informalsystems/quint-language-server" "--stdio")))
   :hook
-  ((quint-mode-hook . eglot-ensure)))
+  ((quint-mode-hook . eglot-ensure)
+   (quint-mode-hook . display-line-numbers-mode)
+   (quint-mode-hook . prettify-symbols-mode)
+   (quint-mode-hook . electric-pair-local-mode)
+   (quint-mode-hook . whitespace-mode)))
 
 ;;; init-prog.el ends here
